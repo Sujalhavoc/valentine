@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.35);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    max-width: 380px;
+    z-index: 2;
+  }
+
+  img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 4px solid white;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+
+  button {
+    padding: 12px 26px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: black;
+    color: white;
+  }
+
+  #no {
+    background: white;
+    color: black;
+    position: absolute;
+  }
+
+  .date-btn {
+    background: #ff3366;
+    color: white;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-800px); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PERFECT (ED SHEERAN STYLE) INSTRUMENTAL -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_3c6b7c4b5c.mp3" type="audio/mp3">
+</audio>
+
+<div class="card" id="mainCard">
+  <img src="photo.jpg" alt="Us ❤️">
+  <h1>Will You Be My Valentine, Aquib? 💕</h1>
+
+  <p>
+    Some moments don’t need words—just smiles, closeness, and the feeling of being home.
+    Aquib, would you be my Valentine and let me keep choosing you, today and always?
+  </p>
+
+  <button id="yes" onclick="yesClicked()">Yes 💖</button>
+  <button id="no" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+  function yesClicked() {
+    document.getElementById("mainCard").innerHTML = `
+      <h1>Yayyy!!! 🥰💘</h1>
+      <p>You just made my Valentine perfect ❤️</p>
+      <button class="date-btn" onclick="goDate()">Take Me On A Date 💕</button>
+    `;
+  }
+
+  function goDate() {
+    window.open(
+      "https://wa.me/?text=Okay%20fine%E2%80%A6%20I%20said%20YES%20%F0%9F%92%95%20When%20are%20you%20taking%20me%20on%20our%20date%3F%20%F0%9F%98%8C%E2%9D%A4%EF%B8%8F",
+      "_blank"
+    );
+  }
+
+  function moveNo() {
+    const btn = document.getElementById("no");
+    btn.style.top = Math.random() * 80 + "vh";
+    btn.style.left = Math.random() * 80 + "vw";
+  }
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+</script>
+
+</body>
+</html>
